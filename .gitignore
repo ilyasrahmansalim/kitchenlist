@@ -1,0 +1,22 @@
+/vendor
+/node_modules
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+/.phpunit.cache
+/storage/*.key
+/storage/pail
+/public/hot
+/public/storage
+/public/uploads/*
+!/public/uploads/.gitkeep
+Homestead.json
+Homestead.yaml
+auth.json
+.DS_Store
+.idea
+.vscode
+*.log
+.ftp-deploy-sync-state.json
+# composer.lock SENGAJA ikut di-commit

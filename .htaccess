@@ -1,0 +1,17 @@
+# Kitchen List - root /htdocs/ InfinityFree
+# Semua request diteruskan ke folder public/, sehingga app/, vendor/, .env, dll. tidak bisa diakses langsung.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Blokir file sensitif apa pun yang kebetulan diminta
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)|artisan|AGENTS\.md|CLAUDE\.md|DESIGN\.md|\.ftp-deploy-sync-state\.json) - [F,L,NC]
+
+    # Biarkan request yang sudah di dalam /public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
