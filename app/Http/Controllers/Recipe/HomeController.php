@@ -3,17 +3,51 @@
 namespace App\Http\Controllers\Recipe;
 
 use App\Http\Controllers\Controller;
-use App\Support\Stubs;
+use App\Models\Recipe;
 
 /**
- * Milik Farhan. STUB: hapus `use Stubs;` dan isi method saat mengerjakan.
+ * Milik Farhan.
  */
 class HomeController extends Controller
 {
-    use Stubs;
-
     public function index()
     {
-        return $this->stub('Beranda');
+        $featuredRecipes = Recipe::published()
+            ->latest()
+            ->take(4)
+            ->get();
+
+        $moreRecipes = Recipe::published()
+            ->whereNotIn('id', $featuredRecipes->modelKeys())
+            ->latest()
+            ->take(8)
+            ->get();
+
+        $categoryEmojis = [
+            'Berkuah' => '🍲',
+            'Dessert' => '🍰',
+            'Minuman' => '🥤',
+            'Ringan' => '🥪',
+            'Tradisional' => '🥘',
+            'Utama' => '🍛',
+        ];
+
+        $categories = Recipe::published()
+            ->whereNotNull('category')
+            ->where('category', '<>', '')
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category')
+            ->map(static fn (string $category): array => [
+                'label' => $category,
+                'value' => $category,
+                'emoji' => $categoryEmojis[$category] ?? '🍽️',
+            ]);
+
+        return view('home', compact(
+            'featuredRecipes',
+            'moreRecipes',
+            'categories'
+        ));
     }
 }
