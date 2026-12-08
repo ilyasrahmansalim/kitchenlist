@@ -1,1 +1,146 @@
 /* Gaya halaman area shop. Milik Ilyas. Pakai token dari ../style.css (var(--...)). */
+.shop-cart {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.shop-cart__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.shop-cart__heading p {
+    margin: var(--space-xs) 0 0;
+}
+
+.shop-cart__empty {
+    padding: var(--space-xxl) var(--space-lg);
+    text-align: center;
+}
+
+.shop-cart__empty p {
+    margin: var(--space-sm) 0 var(--space-lg);
+}
+
+.shop-cart__layout {
+    display: grid;
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+.shop-cart__items {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+}
+
+.shop-cart__item {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: center;
+    padding: var(--space-md);
+}
+
+.shop-cart__image {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius);
+    object-fit: cover;
+    background: var(--color-warm-gray);
+}
+
+.shop-cart__details {
+    min-width: 0;
+}
+
+.shop-cart__name {
+    margin: 0 0 var(--space-xs);
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.shop-cart__unit,
+.shop-cart__subtotal {
+    margin: 0;
+    font-size: 14px;
+}
+
+.shop-cart__subtotal {
+    margin-top: var(--space-xs);
+    color: var(--color-fg);
+    font-weight: 600;
+}
+
+.shop-cart__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.shop-cart__quantity {
+    width: 88px;
+    min-height: 44px;
+    padding: var(--space-sm);
+}
+
+.shop-cart__remove {
+    min-height: 44px;
+}
+
+.shop-cart__error {
+    grid-column: 1 / -1;
+}
+
+.shop-cart__summary {
+    position: sticky;
+    top: var(--space-md);
+}
+
+.shop-cart__summary h2 {
+    margin-bottom: var(--space-md);
+    font-size: 18px;
+}
+
+.shop-cart__summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    border-top: 1px solid var(--color-warm-gray);
+    border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.shop-cart__summary-note {
+    margin: var(--space-sm) 0 var(--space-md);
+    font-size: 14px;
+}
+
+@media (min-width: 640px) {
+    .shop-cart__item {
+        grid-template-columns: 88px minmax(0, 1fr) auto;
+    }
+
+    .shop-cart__image {
+        width: 88px;
+        height: 88px;
+    }
+
+    .shop-cart__actions {
+        grid-column: auto;
+        justify-content: flex-end;
+    }
+}
+
+@media (min-width: 1024px) {
+    .shop-cart__layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+    }
+}

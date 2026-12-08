@@ -5,18 +5,23 @@ namespace App\Http\Controllers\Shop;
 use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\Recipe;
-use App\Support\Stubs;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class CartController extends Controller
 {
-    use Stubs; // untuk method yang belum dikerjakan (index/update/destroy)
-
-    public function index()
+    public function index(Request $request)
     {
-        return $this->stub('Keranjang belanja');
+        $carts = $request->user()->carts()->with('ingredient')->get();
+        $cartItems = $carts->map(fn (Cart $cart) => [
+            'id' => (int) $cart->getKey(),
+            'price' => (int) $cart->ingredient->price,
+            'quantity' => (int) $cart->quantity,
+        ])->values();
+
+        return view('shop.cart', compact('carts', 'cartItems'));
     }
 
     /**
@@ -25,27 +30,31 @@ class CartController extends Controller
      */
     public function fromRecipe(Request $request): JsonResponse
     {
+        $recipeId = $request->input('recipe_id');
+
         $data = $request->validate([
-            'recipe_id' => ['required', 'integer'],
+            'recipe_id' => ['required', 'integer', 'exists:recipes,id'],
             'missing_ingredient_ids' => ['required', 'array', 'min:1'],
-            'missing_ingredient_ids.*' => ['integer', 'distinct'],
+            'missing_ingredient_ids.*' => [
+                'required',
+                'integer',
+                'distinct',
+                Rule::exists('recipe_ingredients', 'ingredient_id')->where('recipe_id', $recipeId),
+                Rule::exists('ingredients', 'id')->where('is_active', true),
+            ],
         ]);
 
-        $recipe = Recipe::published()->with('ingredients')->findOrFail($data['recipe_id']);
-        $userId = $request->user()->id;
-
-        // Hanya bahan milik resep & aktif yang diterima.
-        $items = $recipe->ingredients
-            ->whereIn('id', $data['missing_ingredient_ids'])
-            ->where('is_active', true);
+        $recipe = Recipe::published()->with('recipeIngredients.ingredient')->findOrFail($data['recipe_id']);
+        $userId = $request->user()->getKey();
+        $items = $recipe->recipeIngredients->whereIn('ingredient_id', $data['missing_ingredient_ids']);
 
         DB::transaction(function () use ($items, $recipe, $userId) {
-            foreach ($items as $ingredient) {
-                $buy = max(1, (int) $ingredient->pivot->buy_quantity);
+            foreach ($items as $recipeIngredient) {
+                $buy = max(1, (int) $recipeIngredient->buy_quantity);
 
                 $cart = Cart::firstOrNew([
                     'user_id' => $userId,
-                    'ingredient_id' => $ingredient->id,
+                    'ingredient_id' => $recipeIngredient->ingredient_id,
                 ]);
                 $cart->quantity = ($cart->exists ? $cart->quantity : 0) + $buy;
                 $cart->recipe_id = $recipe->id;
@@ -60,13 +69,30 @@ class CartController extends Controller
         ]);
     }
 
-    public function update(Request $request, Cart $cart)
+    public function update(Request $request, Cart $cart): JsonResponse
     {
-        return $this->stub('Ubah jumlah keranjang');
+        $cart = $request->user()->carts()->whereKey($cart->getKey())->firstOrFail();
+
+        $data = $request->validate([
+            'quantity' => ['required', 'integer', 'min:1', 'max:65535'],
+        ]);
+
+        $cart->update(['quantity' => $data['quantity']]);
+
+        return response()->json([
+            'ok' => true,
+            'cart_count' => $request->user()->carts()->count(),
+        ]);
     }
 
-    public function destroy(Cart $cart)
+    public function destroy(Request $request, Cart $cart): JsonResponse
     {
-        return $this->stub('Hapus item keranjang');
+        $cart = $request->user()->carts()->whereKey($cart->getKey())->firstOrFail();
+        $cart->delete();
+
+        return response()->json([
+            'ok' => true,
+            'cart_count' => $request->user()->carts()->count(),
+        ]);
     }
 }
