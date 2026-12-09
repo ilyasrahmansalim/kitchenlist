@@ -7,7 +7,7 @@ return [
     'description' => 'Kentang berbumbu dengan bagian luar renyah.',
     'servings' => 2,
     'cook_time_minutes' => 30,
-    'image' => null,
+    'image' => 'images/seed/recipes/crispy-potato-wedges.jpg',
     'is_published' => true,
 
     'ingredients' => [

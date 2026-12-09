@@ -7,7 +7,7 @@ return [
     'description' => 'Mangkuk quinoa dengan sayuran warna-warni.',
     'servings' => 2,
     'cook_time_minutes' => 20,
-    'image' => null,
+    'image' => 'images/seed/recipes/quinoa-veggie-bowl.jpg',
     'is_published' => true,
 
     'ingredients' => [

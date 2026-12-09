@@ -7,7 +7,7 @@ return [
     'description' => 'Pancake lembut dengan stroberi dan madu.',
     'servings' => 2,
     'cook_time_minutes' => 20,
-    'image' => null,
+    'image' => 'images/seed/recipes/strawberry-pancakes.jpg',
     'is_published' => true,
 
     'ingredients' => [

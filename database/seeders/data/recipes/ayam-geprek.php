@@ -7,7 +7,7 @@ return [
     'description' => 'Ayam goreng tepung renyah dengan sambal bawang.',
     'servings' => 2,
     'cook_time_minutes' => 35,
-    'image' => null,
+    'image' => 'images/seed/recipes/ayam-geprek.jpg',
     'is_published' => true,
 
     'ingredients' => [

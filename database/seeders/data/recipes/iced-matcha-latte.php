@@ -7,7 +7,7 @@ return [
     'description' => 'Minuman matcha dingin dengan susu.',
     'servings' => 1,
     'cook_time_minutes' => 5,
-    'image' => null,
+    'image' => 'images/seed/recipes/iced-matcha-latte.jpg',
     'is_published' => true,
 
     'ingredients' => [

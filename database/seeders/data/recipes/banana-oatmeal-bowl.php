@@ -7,7 +7,7 @@ return [
     'description' => 'Oatmeal hangat dengan pisang dan madu.',
     'servings' => 1,
     'cook_time_minutes' => 10,
-    'image' => null,
+    'image' => 'images/seed/recipes/banana-oatmeal-bowl.jpg',
     'is_published' => true,
 
     'ingredients' => [

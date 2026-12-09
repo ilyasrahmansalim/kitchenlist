@@ -7,7 +7,7 @@ return [
     'description' => 'Ketan lembut dengan mangga matang dan saus santan.',
     'servings' => 3,
     'cook_time_minutes' => 40,
-    'image' => null,
+    'image' => 'images/seed/recipes/mango-sticky-rice.jpg',
     'is_published' => true,
 
     'ingredients' => [

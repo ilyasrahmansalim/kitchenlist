@@ -7,7 +7,7 @@ return [
     'description' => 'Smoothie stroberi dan yogurt yang segar.',
     'servings' => 1,
     'cook_time_minutes' => 5,
-    'image' => null,
+    'image' => 'images/seed/recipes/strawberry-smoothie.jpg',
     'is_published' => true,
 
     'ingredients' => [

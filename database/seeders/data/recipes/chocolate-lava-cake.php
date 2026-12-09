@@ -7,7 +7,7 @@ return [
     'description' => 'Kue cokelat dengan bagian tengah lembut meleleh.',
     'servings' => 2,
     'cook_time_minutes' => 25,
-    'image' => null,
+    'image' => 'images/seed/recipes/chocolate-lava-cake.jpg',
     'is_published' => true,
 
     'ingredients' => [

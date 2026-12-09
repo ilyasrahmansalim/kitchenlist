@@ -7,7 +7,7 @@ return [
     'description' => 'Ayam saus teriyaki manis gurih disajikan dengan nasi.',
     'servings' => 2,
     'cook_time_minutes' => 25,
-    'image' => null,
+    'image' => 'images/seed/recipes/chicken-teriyaki-bowl.jpg',
     'is_published' => true,
 
     'ingredients' => [

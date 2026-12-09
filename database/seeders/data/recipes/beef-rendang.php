@@ -7,7 +7,7 @@ return [
     'description' => 'Daging sapi berbumbu rempah dan santan yang dimasak perlahan.',
     'servings' => 4,
     'cook_time_minutes' => 120,
-    'image' => null,
+    'image' => 'images/seed/recipes/beef-rendang.jpg',
     'is_published' => true,
 
     'ingredients' => [

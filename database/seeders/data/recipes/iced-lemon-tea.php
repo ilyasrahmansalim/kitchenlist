@@ -7,7 +7,7 @@ return [
     'description' => 'Teh dingin dengan rasa lemon segar.',
     'servings' => 2,
     'cook_time_minutes' => 10,
-    'image' => null,
+    'image' => 'images/seed/recipes/iced-lemon-tea.jpg',
     'is_published' => true,
 
     'ingredients' => [

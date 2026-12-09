@@ -7,7 +7,7 @@ return [
     'description' => 'Roti panggang dengan alpukat lembut dan telur.',
     'servings' => 1,
     'cook_time_minutes' => 15,
-    'image' => null,
+    'image' => 'images/seed/recipes/avocado-egg-toast.jpg',
     'is_published' => true,
 
     'ingredients' => [

@@ -7,7 +7,7 @@ return [
     'description' => 'Potongan ayam kecil berbalut tepung renyah.',
     'servings' => 2,
     'cook_time_minutes' => 25,
-    'image' => null,
+    'image' => 'images/seed/recipes/chicken-popcorn.jpg',
     'is_published' => true,
 
     'ingredients' => [

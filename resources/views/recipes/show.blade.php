@@ -32,11 +32,17 @@
                 <dl class="recipe-detail__meta">
                     <div>
                         <dt>Waktu memasak</dt>
-                        <dd>{{ $recipe->cook_time_minutes ?: '-' }} menit</dd>
+                        <dd>
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>
+                            <span>{{ $recipe->cook_time_minutes ?: '-' }} menit</span>
+                        </dd>
                     </div>
                     <div>
                         <dt>Porsi</dt>
-                        <dd>{{ $recipe->servings ?: '-' }} orang</dd>
+                        <dd>
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg>
+                            <span>{{ $recipe->servings ?: '-' }} orang</span>
+                        </dd>
                     </div>
                 </dl>
             </div>
@@ -150,7 +156,9 @@
 
             <aside class="recipe-detail__aside">
                 <div class="recipe-detail__tip">
-                    <span aria-hidden="true">🍳</span>
+                    <span class="recipe-detail__tip-icon" aria-hidden="true">
+                        <svg class="icon"><use href="#i-chef-hat"/></svg>
+                    </span>
                     <h2>Masak dengan santai</h2>
                     <p>Pastikan bahan sudah siap, lalu ikuti langkah memasak satu per satu.</p>
                 </div>

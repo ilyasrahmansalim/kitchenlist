@@ -7,7 +7,7 @@ return [
     'description' => 'Salad sayur segar dengan ayam panggang.',
     'servings' => 2,
     'cook_time_minutes' => 25,
-    'image' => null,
+    'image' => 'images/seed/recipes/grilled-chicken-salad.jpg',
     'is_published' => true,
 
     'ingredients' => [

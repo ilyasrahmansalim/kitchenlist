@@ -7,7 +7,7 @@ return [
     'description' => 'Pisang dan cokelat yang dibungkus kulit lumpia.',
     'servings' => 4,
     'cook_time_minutes' => 20,
-    'image' => null,
+    'image' => 'images/seed/recipes/chocolate-banana-roll.jpg',
     'is_published' => true,
 
     'ingredients' => [
