@@ -8,7 +8,10 @@
             <p class="admin-page-header__eyebrow">Ringkasan toko</p>
             <h1>Dashboard Admin</h1>
         </div>
-        <a class="btn btn-primary" href="{{ route('admin.ingredients.create') }}">Tambah bahan</a>
+        <div class="admin-page-header__actions">
+            <a class="btn btn-primary" href="{{ route('admin.ingredients.create') }}">Tambah bahan</a>
+            <a class="btn btn-outline" href="{{ route('admin.recipes.create') }}">Tambah resep</a>
+        </div>
     </header>
 
     <section class="admin-stat-grid" aria-label="Ringkasan data">

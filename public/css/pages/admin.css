@@ -30,6 +30,8 @@
 
 @media (min-width: 1024px) {
     .admin-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
 .admin-body { background: var(--color-canvas); }
 
 .admin-shell {
@@ -59,6 +61,8 @@
 .admin-sidebar__nav {
     display: flex;
     flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
     justify-content: flex-end;
     gap: var(--space-xs);
 }
@@ -114,6 +118,12 @@
     margin: 0 0 var(--space-xs);
     color: var(--color-body);
     font-size: 14px;
+}
+
+.admin-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
 }
 
 .admin-stat-grid {
@@ -329,6 +339,7 @@
     .admin-sidebar__nav {
         display: flex;
         flex-direction: column;
+        flex-wrap: nowrap;
         justify-content: flex-start;
         margin-top: var(--space-lg);
     }
@@ -341,6 +352,8 @@
 
 @media (max-width: 639px) {
     .admin-page-header { align-items: flex-start; flex-direction: column; }
+    .admin-page-header__actions { width: 100%; }
+    .admin-page-header__actions .btn { flex: 1 1 140px; }
     .admin-ingredient-toolbar { flex-direction: column; }
     .admin-ingredient-toolbar > .btn { width: 100%; }
     .admin-ingredient-search { grid-template-columns: minmax(0, 1fr); width: 100%; }

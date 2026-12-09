@@ -1,0 +1,263 @@
+/* Gaya fitur resep admin milik Zizah. Gunakan token dari style.css. */
+
+.admin-recipe {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.admin-recipe__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.admin-recipe__header .section-title {
+    margin-bottom: var(--space-xs);
+}
+
+.admin-recipe__eyebrow {
+    margin-bottom: var(--space-xs);
+    color: var(--color-primary-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-recipe__intro {
+    max-width: 600px;
+    margin: 0;
+    color: var(--color-body);
+}
+
+.admin-recipe__filters {
+    display: grid;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.admin-recipe__search,
+.admin-recipe__filter-status {
+    min-width: 0;
+}
+
+.admin-recipe__empty {
+    text-align: center;
+}
+
+.admin-recipe__empty p {
+    margin-bottom: var(--space-md);
+}
+
+.admin-recipe__list {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.admin-recipe-card {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: var(--space-md);
+    padding: var(--space-sm);
+}
+
+.admin-recipe-card__image {
+    width: 88px;
+    height: 88px;
+    border-radius: var(--radius);
+    background: var(--color-warm-gray);
+    object-fit: cover;
+}
+
+.admin-recipe-card__details {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.admin-recipe-card__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.admin-recipe-card__heading h2 {
+    overflow-wrap: anywhere;
+    margin: 0 0 var(--space-xs);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.admin-recipe-card__meta {
+    margin: 0;
+    color: var(--color-body);
+    font-size: 14px;
+}
+
+.admin-recipe-card__badge--published {
+    flex: none;
+    background: var(--color-success-tint);
+    color: var(--color-success);
+}
+
+.admin-recipe-card__badge--draft {
+    flex: none;
+    background: var(--color-warm-gray);
+    color: var(--color-body);
+}
+
+.admin-recipe-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.admin-recipe-card__actions form {
+    margin: 0;
+}
+
+.admin-recipe-form {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.admin-recipe-form__grid {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.admin-recipe-form__full {
+    min-width: 0;
+}
+
+.admin-recipe-form__current-image {
+    width: min(100%, 240px);
+    aspect-ratio: 4 / 3;
+    margin-top: var(--space-sm);
+    border-radius: var(--radius);
+    background: var(--color-warm-gray);
+    object-fit: cover;
+}
+
+.admin-recipe-form__remove-image,
+.admin-recipe-form__publish {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.admin-recipe-form__remove-image {
+    margin-top: var(--space-xs);
+    color: var(--color-body);
+    font-size: 14px;
+}
+
+.admin-recipe-form__remove-image input,
+.admin-recipe-form__publish input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--color-primary);
+}
+
+.admin-recipe-form__hint {
+    margin: 0;
+    color: var(--color-body);
+    font-size: 14px;
+}
+
+.admin-recipe-form__steps {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.admin-recipe-form__step {
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-md);
+    border: 1px solid var(--color-warm-gray);
+    border-radius: var(--radius);
+}
+
+.admin-recipe-form__step legend {
+    padding: 0 var(--space-xs);
+    font-weight: 700;
+}
+
+.admin-recipe-form__step-grid {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.admin-recipe-form__step .form-group {
+    margin-bottom: 0;
+}
+
+.admin-recipe-form__remove-step {
+    justify-self: start;
+    margin-top: var(--space-sm);
+}
+
+.admin-recipe-form__error-list {
+    margin: var(--space-xs) 0 0;
+    padding-left: var(--space-lg);
+}
+
+.admin-recipe-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-warm-gray);
+}
+
+@media (min-width: 640px) {
+    .admin-recipe__filters {
+        grid-template-columns: minmax(0, 1fr) 190px auto;
+        align-items: center;
+    }
+
+    .admin-recipe-card {
+        grid-template-columns: 128px minmax(0, 1fr);
+        padding: var(--space-md);
+    }
+
+    .admin-recipe-card__image {
+        width: 128px;
+        height: 96px;
+    }
+
+    .admin-recipe-form__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-recipe-form__step-grid {
+        grid-template-columns: minmax(0, 1fr) 190px;
+        align-items: start;
+    }
+
+    .admin-recipe-form__step-grid .admin-recipe-form__full {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 420px) {
+    .admin-recipe__header {
+        flex-direction: column;
+    }
+
+    .admin-recipe-card__heading {
+        flex-direction: column;
+    }
+
+    .admin-recipe-card__image {
+        height: 88px;
+    }
+}
