@@ -59,7 +59,7 @@ Detail kolom lengkap: `.ai/skills/laravel-mysql-schema.md`. Ringkasan:
 
 | Tabel | Kolom kunci | Relasi |
 |---|---|---|
-| `users` | `name`, `email`(unique), `password`, **`role`** (`admin`/`user`), `phone`, `address`, `city`, `postal_code` | hasMany `carts`, `orders`, `recipes` |
+| `users` | `name`, `email`(unique), `google_id`(nullable, unique), `avatar`(nullable), `password`, **`role`** (`admin`/`user`), `phone`, `address`, `city`, `postal_code` | hasMany `carts`, `orders`, `recipes` |
 | `recipes` | `user_id`(null), `title`, **`slug`**(unique), `category`, `description`, `image`, `servings`, `cook_time_minutes`, **`steps`**(JSON), `is_published` | belongsToMany `ingredients` via `recipe_ingredients` |
 | `ingredients` | `name`(unique), `category`, **`unit`** (satuan jual), **`price`** (Rupiah bulat per `unit`), `stock`, `image`, `is_active` | — |
 | `recipe_ingredients` | `recipe_id`, `ingredient_id`, `quantity`+`unit` (takaran resep), **`buy_quantity`** (jumlah satuan jual yang dibeli), `note`, `sort_order` | pivot, unique(recipe, ingredient) |

@@ -3,23 +3,28 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Support\Stubs;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
-/**
- * Milik Nopal. STUB: hapus `use Stubs;` dan isi method saat mengerjakan.
- */
 class ProfileController extends Controller
 {
-    use Stubs;
-
     public function edit()
     {
-        return $this->stub('Profil & alamat');
+        return view('profile.edit', ['user' => auth()->user()]);
     }
 
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
-        return $this->stub('Simpan profil');
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:5000'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'postal_code' => ['nullable', 'string', 'max:10'],
+        ]);
+
+        $request->user()->update($data);
+
+        return back()->with('status', 'Profilmu sudah diperbarui.');
     }
 }

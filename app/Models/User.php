@@ -15,7 +15,7 @@ class User extends Authenticatable
 
     // `role` SENGAJA tidak fillable (cegah mass-assignment jadi admin).
     protected $fillable = [
-        'name', 'email', 'password', 'phone', 'address', 'city', 'postal_code',
+        'name', 'email', 'password', 'google_id', 'avatar', 'phone', 'address', 'city', 'postal_code',
     ];
 
     protected $hidden = ['password', 'remember_token'];

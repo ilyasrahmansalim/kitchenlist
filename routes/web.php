@@ -68,6 +68,10 @@ if (app()->environment('local')) {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
+    Route::get('/users', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::patch('/users/{user}/role', [Admin\UserController::class, 'updateRole'])->name('users.role');
+    Route::delete('/users/{user}', [Admin\UserController::class, 'destroy'])->name('users.destroy');
+
     Route::resource('ingredients', Admin\IngredientController::class)->except('show');
     Route::resource('recipes', Admin\RecipeController::class)->except('show');
 
@@ -84,6 +88,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [Auth\LoginController::class, 'show'])->name('login');
     Route::post('/masuk', [Auth\LoginController::class, 'store'])->name('login.store');
+    Route::get('/auth/google', [Auth\LoginController::class, 'redirectToGoogle'])->name('login.google');
+    Route::get('/auth/google/callback', [Auth\LoginController::class, 'handleGoogleCallback'])->name('login.google.callback');
     Route::get('/daftar', [Auth\RegisterController::class, 'show'])->name('register');
     Route::post('/daftar', [Auth\RegisterController::class, 'store'])->name('register.store');
 });

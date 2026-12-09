@@ -1,1 +1,68 @@
 /* Gaya halaman area auth. Milik Nopal. Pakai token dari ../style.css (var(--...)). */
+
+.auth-page,
+.profile-page {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-lg) 0 var(--space-xl);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    padding: var(--space-lg);
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 680px;
+}
+
+.auth-card__header { margin-bottom: var(--space-lg); }
+.auth-card__header h1 { font-size: 28px; }
+.auth-eyebrow {
+    color: var(--color-primary-text);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+}
+
+.auth-google { gap: var(--space-sm); }
+.auth-google span {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary-text);
+    font-weight: 700;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: var(--space-lg) 0;
+    color: var(--color-body);
+    font-size: 14px;
+}
+.auth-divider::before,
+.auth-divider::after { content: ""; height: 1px; flex: 1; background: var(--color-warm-gray); }
+
+.auth-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    color: var(--color-body);
+    font-size: 14px;
+}
+.auth-check input { width: 18px; height: 18px; accent-color: var(--color-primary); }
+.auth-footnote { margin: var(--space-lg) 0 0; text-align: center; }
+.form-hint { margin-top: var(--space-xs); color: var(--color-body); font-size: 14px; }
+.profile-grid { display: grid; gap: 0 var(--space-md); }
+
+@media (min-width: 640px) {
+    .auth-card,
+    .profile-card { padding: var(--space-xl); }
+    .profile-grid { grid-template-columns: 1fr 1fr; }
+}

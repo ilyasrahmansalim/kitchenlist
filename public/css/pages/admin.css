@@ -1,1 +1,33 @@
 /* Gaya halaman area admin. Milik Jiro. Pakai token dari ../style.css (var(--...)). */
+
+.admin-header { background: var(--color-surface); box-shadow: var(--shadow-soft); }
+.admin-header__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.admin-brand { color: var(--color-fg); font-size: 18px; font-weight: 700; }
+.admin-brand:hover { text-decoration: none; }
+.admin-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-left: auto; }
+.admin-main { min-height: 65vh; }
+.admin-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-lg); }
+.admin-eyebrow { color: var(--color-primary-text); font-size: 14px; font-weight: 700; margin-bottom: var(--space-xs); }
+.admin-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-lg); }
+.admin-stat { display: flex; flex-direction: column; gap: var(--space-xs); }
+.admin-stat strong { font-size: 28px; line-height: 1.1; }
+.admin-panel { margin-top: var(--space-lg); }
+.admin-panel__heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-md); }
+.admin-panel__heading h2 { margin-bottom: var(--space-xs); font-size: 20px; }
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { min-width: 680px; }
+.admin-table td, .admin-table th { vertical-align: middle; }
+.admin-badge { background: var(--color-pale-yellow); color: var(--color-primary-text); }
+.admin-role-form { display: flex; align-items: center; gap: var(--space-sm); min-width: 190px; }
+.admin-user-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.btn-danger { background: var(--color-danger); color: var(--color-surface); border-color: var(--color-danger); }
+.btn-danger:hover { background: var(--color-primary-text); border-color: var(--color-primary-text); }
+.input-sm { min-height: 36px; padding: 6px 10px; font-size: 14px; }
+
+@media (min-width: 640px) {
+    .admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+    .admin-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

@@ -9,4 +9,7 @@ return [
 
     // Password akun admin awal (UserSeeder).
     'seed_admin_password' => env('SEED_ADMIN_PASSWORD'),
+
+    // Email akun admin default (UserSeeder).
+    'seed_admin_email' => env('SEED_ADMIN_EMAIL', 'admin@kitchenlist.test'),
 ];

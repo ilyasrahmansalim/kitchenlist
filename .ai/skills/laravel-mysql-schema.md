@@ -20,6 +20,8 @@ Sumber kebenaran skema = folder `database/migrations/` (milik Ilyas). Dokumen in
 | `id` | BIGINT UNSIGNED PK (`id()`) | |
 | `name` | VARCHAR(100) | |
 | `email` | VARCHAR(191) UNIQUE | |
+| `google_id` | VARCHAR(255) NULL UNIQUE | ID akun Google, bila login melalui Google |
+| `avatar` | VARCHAR(255) NULL | URL/path avatar dari Google |
 | `email_verified_at` | TIMESTAMP NULL | |
 | `password` | VARCHAR(191) | cast `hashed` |
 | `role` | VARCHAR(10) DEFAULT `user`, INDEX | `admin` / `user` (`User::ROLE_*`). **Tidak fillable** |
