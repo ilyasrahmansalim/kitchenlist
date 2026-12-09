@@ -4,11 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+<<<<<<< HEAD
     <title>@yield('title', 'Admin') · Kitchen List</title>
+=======
+    <title>@yield('title', 'Dashboard') · Admin Kitchen List</title>
+
+>>>>>>> ff3a70e291e86fdc196a6a88a39478bf309b621a
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ @filemtime(public_path('css/style.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/pages/admin.css') }}?v={{ @filemtime(public_path('css/pages/admin.css')) }}">
     @stack('styles')
 </head>
+<<<<<<< HEAD
 <body>
     <header class="admin-header">
         <div class="container admin-header__inner">
@@ -37,5 +43,44 @@
     <footer class="footer">
         <div class="container"><p class="muted">Panel admin Kitchen List</p></div>
     </footer>
+=======
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar" aria-label="Navigasi admin">
+            <a class="admin-sidebar__brand" href="{{ route('admin.dashboard') }}">Kitchen List</a>
+            <nav class="admin-sidebar__nav">
+                <a class="{{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}" href="{{ route('admin.dashboard') }}">
+                    Dashboard
+                </a>
+                <a class="{{ request()->routeIs('admin.ingredients.*') ? 'is-active' : '' }}" href="{{ route('admin.ingredients.index') }}">
+                    Toko
+                </a>
+                <a class="{{ request()->routeIs('admin.recipes.*') ? 'is-active' : '' }}" href="{{ route('admin.recipes.index') }}">
+                    Resep
+                </a>
+                <a class="{{ request()->routeIs('admin.orders.*') ? 'is-active' : '' }}" href="{{ route('admin.orders.index') }}">
+                    Pesanan
+                    @if(($pendingOrderCount ?? 0) > 0)
+                        <span class="badge">{{ $pendingOrderCount }}</span>
+                    @endif
+                </a>
+            </nav>
+            <a class="admin-sidebar__back" href="{{ route('home') }}">Kembali ke situs</a>
+        </aside>
+
+        <main class="admin-main">
+            @if (session('status'))
+                <div class="alert alert-success">{{ session('status') }}</div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-error">{{ session('error') }}</div>
+            @endif
+
+            @yield('content')
+        </main>
+    </div>
+
+    @stack('scripts')
+>>>>>>> ff3a70e291e86fdc196a6a88a39478bf309b621a
 </body>
 </html>
