@@ -64,15 +64,17 @@
                     @foreach ($recipes as $recipe)
                         <article class="card recipe-catalog__card">
                             <a href="{{ route('recipes.show', $recipe) }}" class="recipe-card">
-                                <img
-                                    class="recipe-card__media"
-                                    src="{{ $recipe->image_url }}"
-                                    alt="{{ $recipe->title }}"
-                                    width="360"
-                                    height="270"
-                                    loading="lazy"
-                                    decoding="async"
-                                >
+                                <div class="recipe-card__media-wrap">
+                                    <img
+                                        class="recipe-card__media"
+                                        src="{{ $recipe->image_url }}"
+                                        alt="{{ $recipe->title }}"
+                                        width="360"
+                                        height="270"
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                </div>
                                 <div class="recipe-card__body">
                                     <span class="badge">{{ $recipe->category ?: 'Resep rumahan' }}</span>
                                     <h3 class="recipe-card__title">{{ $recipe->title }}</h3>
@@ -82,7 +84,10 @@
                                         </p>
                                     @endif
                                     <p class="recipe-card__meta">
-                                        Waktu memasak · {{ $recipe->cook_time_minutes ?: '-' }} menit
+                                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>
+                                        <span>{{ $recipe->cook_time_minutes ?: '-' }} menit</span>
+                                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg>
+                                        <span>{{ $recipe->servings ?: '-' }} porsi</span>
                                     </p>
                                 </div>
                             </a>
@@ -93,7 +98,9 @@
                 {{ $recipes->links() }}
             @else
                 <div class="home-empty">
-                    <span aria-hidden="true">🥣</span>
+                    <span class="home-empty__icon" aria-hidden="true">
+                        <svg class="icon icon--lg"><use href="#i-book"/></svg>
+                    </span>
                     @if ($search !== '' || $category !== '')
                         <h2>Belum ada resep yang cocok</h2>
                         <p>Coba kata kunci lain atau pilih kategori yang berbeda.</p>

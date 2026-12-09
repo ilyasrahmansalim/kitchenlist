@@ -7,7 +7,7 @@ return [
     'description' => 'Pisang berbalut adonan hijau dengan saus santan manis.',
     'servings' => 4,
     'cook_time_minutes' => 45,
-    'image' => null,
+    'image' => 'images/seed/recipes/es-pisang-ijo.jpg',
     'is_published' => true,
 
     'ingredients' => [

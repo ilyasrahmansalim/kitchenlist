@@ -7,7 +7,7 @@ return [
     'description' => 'Nasi goreng rumahan dengan telur dan kecap manis.',
     'servings' => 2,
     'cook_time_minutes' => 20,
-    'image' => null,
+    'image' => 'images/seed/recipes/indonesian-fried-rice.jpg',
     'is_published' => true,
 
     'ingredients' => [

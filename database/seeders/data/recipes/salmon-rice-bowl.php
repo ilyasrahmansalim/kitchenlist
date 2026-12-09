@@ -7,7 +7,7 @@ return [
     'description' => 'Nasi dengan salmon, alpukat, dan edamame.',
     'servings' => 2,
     'cook_time_minutes' => 25,
-    'image' => null,
+    'image' => 'images/seed/recipes/salmon-rice-bowl.jpg',
     'is_published' => true,
 
     'ingredients' => [

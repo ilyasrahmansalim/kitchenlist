@@ -7,7 +7,7 @@ return [
     'description' => 'Ayam dimasak dengan kecap manis dan bumbu aromatik.',
     'servings' => 3,
     'cook_time_minutes' => 35,
-    'image' => null,
+    'image' => 'images/seed/recipes/ayam-kecap.jpg',
     'is_published' => true,
 
     'ingredients' => [

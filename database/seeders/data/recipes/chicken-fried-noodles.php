@@ -7,7 +7,7 @@ return [
     'description' => 'Mi goreng ayam dengan sayuran dan kecap.',
     'servings' => 2,
     'cook_time_minutes' => 20,
-    'image' => null,
+    'image' => 'images/seed/recipes/chicken-fried-noodles.jpg',
     'is_published' => true,
 
     'ingredients' => [

@@ -9,7 +9,8 @@
 @section('content')
     <section class="recipe-tutorial" x-data='recipeTutorial(@json($steps), @json($ingredients))'>
         <a href="{{ route('recipes.show', $recipe) }}" class="recipe-tutorial__back">
-            <span aria-hidden="true">‹</span> Kembali ke detail resep
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            <span>Kembali ke detail resep</span>
         </a>
 
         <header class="recipe-tutorial__header">
@@ -44,7 +45,7 @@
                             <h2 x-text="current.title"></h2>
                             <p class="recipe-tutorial__step-body" x-text="current.body"></p>
                             <p class="recipe-tutorial__duration" x-show="current.duration_minutes" x-cloak>
-                                <span aria-hidden="true">◷</span>
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>
                                 <span x-text="current.duration_minutes + ' menit'"></span>
                             </p>
                         </article>
@@ -57,7 +58,8 @@
                                 :disabled="isFirst"
                                 aria-label="Kembali ke langkah sebelumnya"
                             >
-                                ‹ Sebelumnya
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+                                <span>Sebelumnya</span>
                             </button>
 
                             <button
@@ -67,7 +69,8 @@
                                 x-show="!isLast"
                                 x-cloak
                             >
-                                Langkah berikutnya <span aria-hidden="true">›</span>
+                                <span>Langkah berikutnya</span>
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                             </button>
 
                             <a
@@ -82,7 +85,9 @@
                     </div>
                 @else
                     <div class="recipe-tutorial__empty">
-                        <span aria-hidden="true">🍲</span>
+                        <span class="home-empty__icon" aria-hidden="true">
+                            <svg class="icon icon--lg"><use href="#i-chef-hat"/></svg>
+                        </span>
                         <h2>Langkah memasak sedang disiapkan</h2>
                         <p>Untuk resep ini, tutorialnya belum tersedia. Kamu bisa kembali ke detail resep.</p>
                         <a href="{{ route('recipes.show', $recipe) }}" class="btn btn-outline">Kembali ke detail resep</a>
@@ -97,7 +102,9 @@
                     <ul class="recipe-tutorial__ingredient-list">
                         <template x-for="ingredient in ingredients" :key="ingredient.name">
                             <li class="recipe-tutorial__ingredient" :class="{ 'is-used': isUsed(ingredient) }">
-                                <span class="recipe-tutorial__ingredient-check" aria-hidden="true" x-text="isUsed(ingredient) ? '✓' : ''"></span>
+                                <span class="recipe-tutorial__ingredient-check" aria-hidden="true">
+                                    <svg class="icon icon--sm" x-show="isUsed(ingredient)" x-cloak><use href="#i-check"/></svg>
+                                </span>
                                 <span class="recipe-tutorial__ingredient-copy">
                                     <span x-text="formatIngredient(ingredient)"></span>
                                     <small x-show="ingredient.note" x-text="ingredient.note" x-cloak></small>

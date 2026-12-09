@@ -7,7 +7,7 @@ return [
     'description' => 'Pasta dengan saus krim, ayam, dan keju.',
     'servings' => 2,
     'cook_time_minutes' => 30,
-    'image' => null,
+    'image' => 'images/seed/recipes/creamy-chicken-alfredo.jpg',
     'is_published' => true,
 
     'ingredients' => [

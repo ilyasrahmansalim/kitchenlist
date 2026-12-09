@@ -9,7 +9,7 @@ return [
     'description' => 'Soto ayam berkuah kuning bening dengan taburan koya gurih. Cocok untuk makan siang keluarga.',
     'servings' => 4,
     'cook_time_minutes' => 90,
-    'image' => null,
+    'image' => 'images/seed/recipes/soto-lamongan.jpg',
     'is_published' => true,
 
     'ingredients' => [

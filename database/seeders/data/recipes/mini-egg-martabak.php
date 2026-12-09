@@ -7,7 +7,7 @@ return [
     'description' => 'Martabak telur mini dengan daun bawang.',
     'servings' => 4,
     'cook_time_minutes' => 25,
-    'image' => null,
+    'image' => 'images/seed/recipes/mini-egg-martabak.jpg',
     'is_published' => true,
 
     'ingredients' => [

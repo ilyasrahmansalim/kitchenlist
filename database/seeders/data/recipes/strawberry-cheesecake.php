@@ -7,7 +7,7 @@ return [
     'description' => 'Cheesecake dengan dasar biskuit dan topping stroberi.',
     'servings' => 8,
     'cook_time_minutes' => 60,
-    'image' => null,
+    'image' => 'images/seed/recipes/strawberry-cheesecake.jpg',
     'is_published' => true,
 
     'ingredients' => [
