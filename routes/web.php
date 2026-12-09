@@ -68,14 +68,11 @@ if (app()->environment('local')) {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
-<<<<<<< HEAD
     Route::get('/users', [Admin\UserController::class, 'index'])->name('users.index');
     Route::patch('/users/{user}/role', [Admin\UserController::class, 'updateRole'])->name('users.role');
     Route::delete('/users/{user}', [Admin\UserController::class, 'destroy'])->name('users.destroy');
 
-=======
     Route::patch('/ingredients/{ingredient}/stock', [Admin\IngredientController::class, 'updateStock'])->name('ingredients.stock');
->>>>>>> ff3a70e291e86fdc196a6a88a39478bf309b621a
     Route::resource('ingredients', Admin\IngredientController::class)->except('show');
     Route::resource('recipes', Admin\RecipeController::class)->except('show');
 

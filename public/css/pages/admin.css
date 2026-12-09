@@ -1,6 +1,5 @@
 /* Gaya halaman area admin. Milik Jiro. Pakai token dari ../style.css (var(--...)). */
 
-<<<<<<< HEAD
 .admin-header { background: var(--color-surface); box-shadow: var(--shadow-soft); }
 .admin-header__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
 .admin-brand { color: var(--color-fg); font-size: 18px; font-weight: 700; }
@@ -31,7 +30,6 @@
 
 @media (min-width: 1024px) {
     .admin-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-=======
 .admin-body { background: var(--color-canvas); }
 
 .admin-shell {
@@ -386,5 +384,4 @@
     .admin-ingredient-table .admin-stock-adjust { justify-content: flex-start; }
     .admin-ingredient-table .admin-stock-adjust .input { width: 72px; }
     .admin-ingredient-pagination { align-items: flex-start; flex-direction: column; }
->>>>>>> ff3a70e291e86fdc196a6a88a39478bf309b621a
 }
