@@ -2,9 +2,7 @@
 <header class="navbar" x-data="{ mobileMenu: false }" @keydown.escape.window="mobileMenu = false">
     <div class="container navbar__inner">
         <a href="{{ route('home') }}" class="navbar__brand">
-            <span class="navbar__brand-mark" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24"><use href="#i-chef-hat"/></svg>
-            </span>
+            <img class="navbar__brand-mark" src="{{ asset('images/logo.svg') }}" width="30" height="30" alt="">
             <span>Kitchen List</span>
         </a>
 
@@ -86,6 +84,27 @@
                 <a href="{{ route('register') }}" class="btn btn-primary btn-sm navbar__cta">Daftar</a>
             @endauth
 
+            @auth
+                @if (auth()->user()->isAdmin() && request()->routeIs('admin.*'))
+                    <details class="navbar__admin-menu">
+                        <summary class="navbar__admin-menu-trigger">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-menu"/></svg>
+                            <span>Menu admin</span>
+                        </summary>
+                        <nav class="navbar__admin-menu-panel" aria-label="Navigasi admin">
+                            <a class="{{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a>
+                            <a class="{{ request()->routeIs('admin.users.*') ? 'is-active' : '' }}" href="{{ route('admin.users.index') }}">Pengguna</a>
+                            <a class="{{ request()->routeIs('admin.ingredients.*') ? 'is-active' : '' }}" href="{{ route('admin.ingredients.index') }}">Bahan</a>
+                            <a class="{{ request()->routeIs('admin.recipes.*') ? 'is-active' : '' }}" href="{{ route('admin.recipes.index') }}">Resep</a>
+                            <a class="{{ request()->routeIs('admin.orders.*') ? 'is-active' : '' }}" href="{{ route('admin.orders.index') }}">
+                                Pesanan
+                                @if (($pendingOrderCount ?? 0) > 0)<span class="badge">{{ $pendingOrderCount }}</span>@endif
+                            </a>
+                        </nav>
+                    </details>
+                @endif
+            @endauth
+
             <button
                 type="button"
                 class="navbar__menu-btn"
@@ -135,5 +154,18 @@
                 <a href="{{ route('register') }}" class="btn btn-primary">Daftar Sekarang</a>
             @endauth
         </nav>
+
+        @auth
+            @if (auth()->user()->isAdmin() && request()->routeIs('admin.*'))
+                <nav class="admin-mobile-nav" aria-label="Navigasi tambahan admin">
+                    <p class="admin-mobile-nav__heading">Navigasi admin</p>
+                    <a class="btn btn-text" href="{{ route('admin.dashboard') }}">Dashboard</a>
+                    <a class="btn btn-text" href="{{ route('admin.users.index') }}">Pengguna</a>
+                    <a class="btn btn-text" href="{{ route('admin.ingredients.index') }}">Bahan</a>
+                    <a class="btn btn-text" href="{{ route('admin.recipes.index') }}">Resep</a>
+                    <a class="btn btn-text" href="{{ route('admin.orders.index') }}">Pesanan</a>
+                </nav>
+            @endif
+        @endauth
     </div>
 </header>
