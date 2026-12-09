@@ -1,1 +1,357 @@
 /* Gaya halaman area admin. Milik Jiro. Pakai token dari ../style.css (var(--...)). */
+
+.admin-body { background: var(--color-canvas); }
+
+.admin-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.admin-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.admin-sidebar__brand {
+    color: var(--color-fg);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.admin-sidebar__brand:hover { text-decoration: none; }
+
+.admin-sidebar__nav {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+}
+
+.admin-sidebar__nav a,
+.admin-sidebar__back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    color: var(--color-body);
+}
+
+.admin-sidebar__nav a:hover,
+.admin-sidebar__back:hover {
+    background: var(--color-cream-tint);
+    color: var(--color-fg);
+    text-decoration: none;
+}
+
+.admin-sidebar__nav a.is-active {
+    background: var(--color-pale-yellow);
+    color: var(--color-fg);
+}
+
+.admin-sidebar__back {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid var(--color-warm-gray);
+    margin-top: var(--space-xs);
+}
+
+.admin-main {
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-lg) var(--space-md);
+}
+
+.admin-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.admin-page-header h1 { margin: 0; }
+
+.admin-page-header__eyebrow {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-body);
+    font-size: 14px;
+}
+
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.admin-stat-card,
+.admin-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-warm-gray);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-stat-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 132px;
+    padding: var(--space-lg);
+}
+
+.admin-stat-card__label { color: var(--color-body); }
+
+.admin-stat-card__value {
+    margin: var(--space-xs) 0;
+    font-size: 32px;
+    line-height: 1.1;
+}
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+}
+
+.admin-panel { overflow: hidden; }
+
+.admin-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.admin-panel__header h2 { margin: 0; font-size: 18px; }
+.admin-empty { margin: 0; padding: var(--space-lg); color: var(--color-body); }
+
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { min-width: 620px; border-radius: 0; }
+
+.admin-stock-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-stock-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.admin-stock-list li:last-child { border-bottom: 0; }
+.admin-stock-list strong { color: var(--color-danger); white-space: nowrap; }
+
+.admin-ingredient-toolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.admin-ingredient-search {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(160px, 1fr) auto;
+    gap: var(--space-sm);
+    width: min(100%, 620px);
+}
+
+.admin-ingredient-search .input { min-width: 0; }
+
+.admin-ingredient-table {
+    min-width: 760px;
+    table-layout: fixed;
+}
+
+.admin-ingredient-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-width: 210px;
+}
+
+.admin-ingredient-item img,
+.admin-ingredient-form__preview {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border: 1px solid var(--color-warm-gray);
+    border-radius: var(--radius);
+    background: var(--color-cream-tint);
+}
+
+.admin-ingredient-item strong,
+.admin-ingredient-item span { display: block; }
+.admin-ingredient-item strong { color: var(--color-fg); }
+.admin-ingredient-item span { color: var(--color-body); font-size: 14px; }
+
+.admin-stock-value {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+    white-space: nowrap;
+}
+
+.admin-stock-adjust {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.admin-stock-adjust .input {
+    width: 84px;
+    min-height: 40px;
+    padding: 8px;
+}
+
+.admin-stock-adjust__button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-warm-gray);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.admin-stock-adjust__button:hover {
+    border-color: var(--color-primary);
+    background: var(--color-cream-tint);
+}
+
+.admin-stock-adjust__button:focus-visible { outline-offset: 2px; }
+
+.admin-ingredient-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: 0 var(--space-md) var(--space-md);
+}
+
+.admin-ingredient-pagination .pagination { margin-top: 0; }
+
+.admin-ingredient-form {
+    max-width: 820px;
+    padding: var(--space-lg);
+}
+
+.admin-ingredient-form__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--space-lg);
+}
+
+.admin-ingredient-form__image .input { padding: var(--space-sm); }
+.admin-ingredient-form__image > .muted { display: block; margin-top: var(--space-xs); font-size: 14px; }
+.admin-ingredient-form__preview { margin-top: var(--space-md); width: 96px; height: 96px; }
+
+.admin-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-warm-gray);
+}
+
+@media (min-width: 640px) {
+    .admin-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .admin-ingredient-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+    .admin-shell { grid-template-columns: 224px minmax(0, 1fr); }
+
+    .admin-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-lg);
+        border-right: 1px solid var(--color-warm-gray);
+        border-bottom: 0;
+    }
+
+    .admin-sidebar__nav {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        margin-top: var(--space-lg);
+    }
+
+    .admin-sidebar__nav a { width: 100%; padding: 10px 12px; }
+    .admin-sidebar__back { order: 0; width: auto; justify-content: flex-start; margin-top: auto; border-top: 0; }
+    .admin-main { max-width: 1280px; padding: var(--space-xl); }
+    .admin-dashboard-grid { grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); }
+}
+
+@media (max-width: 639px) {
+    .admin-page-header { align-items: flex-start; flex-direction: column; }
+    .admin-ingredient-toolbar { flex-direction: column; }
+    .admin-ingredient-toolbar > .btn { width: 100%; }
+    .admin-ingredient-search { grid-template-columns: minmax(0, 1fr); width: 100%; }
+    .admin-ingredient-search .btn { width: 100%; }
+
+    .admin-ingredient-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+    }
+    .admin-ingredient-table thead { display: none; }
+    .admin-ingredient-table tbody { display: block; }
+    .admin-ingredient-table tbody tr {
+        display: block;
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 1px solid var(--color-warm-gray);
+    }
+    .admin-ingredient-table tbody tr:last-child { border-bottom: 0; }
+    .admin-ingredient-table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        padding: var(--space-sm) 0;
+        border-bottom: 0;
+        text-align: right;
+    }
+    .admin-ingredient-table tbody td::before {
+        content: attr(data-label);
+        color: var(--color-body);
+        font-weight: 600;
+        text-align: left;
+    }
+    .admin-ingredient-table tbody td[data-label="Bahan baku"] { justify-content: flex-start; }
+    .admin-ingredient-table tbody td[data-label="Bahan baku"]::before { display: none; }
+    .admin-ingredient-item { min-width: 0; text-align: left; }
+    .admin-ingredient-table tbody td[data-label="Stok dan pengaturan"] {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .admin-ingredient-table .admin-stock-adjust { justify-content: flex-start; }
+    .admin-ingredient-table .admin-stock-adjust .input { width: 72px; }
+    .admin-ingredient-pagination { align-items: flex-start; flex-direction: column; }
+}

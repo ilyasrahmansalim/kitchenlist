@@ -68,6 +68,7 @@ if (app()->environment('local')) {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
+    Route::patch('/ingredients/{ingredient}/stock', [Admin\IngredientController::class, 'updateStock'])->name('ingredients.stock');
     Route::resource('ingredients', Admin\IngredientController::class)->except('show');
     Route::resource('recipes', Admin\RecipeController::class)->except('show');
 
