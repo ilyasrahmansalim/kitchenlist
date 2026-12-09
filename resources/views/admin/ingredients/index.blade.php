@@ -8,6 +8,9 @@
             <p class="admin-page-header__eyebrow">Kelola persediaan</p>
             <h1>Toko</h1>
         </div>
+        <div class="admin-page-header__actions">
+            <a class="btn btn-outline" href="{{ route('admin.dashboard') }}">Kembali ke dashboard</a>
+        </div>
     </header>
 
     <section class="admin-panel" aria-label="Daftar bahan baku">

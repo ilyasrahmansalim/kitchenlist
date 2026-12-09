@@ -27,7 +27,11 @@
     .admin-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
-.admin-body { background: var(--color-canvas); }
+.admin-body {
+    background-color: var(--color-canvas);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='260' viewBox='0 0 280 260'%3E%3Cg fill='none' stroke='%239E3E1C' stroke-opacity='.2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 46c0-11 9-19 21-19s21 8 21 19H20zm3 4h36l-4 14H27zm7 19h22M31 37h.1m10-4h.1m10 4h.1'/%3E%3Cpath d='M125 30h39l-5 49h-29zm-2 0h43M140 30V12l10-7m-12 37h13m-13 9h12'/%3E%3Ccircle cx='226' cy='46' r='21'/%3E%3Ccircle cx='226' cy='46' r='8'/%3E%3Cpath d='M214 34l2 2m20 1 2-2m-23 23 2-2m20 1 2 2M29 145c9-13 26-18 40-12 9 4 14 12 16 21H25c0-3 1-6 4-9zm-1 14h58l-5 8H33zm7 14h43m-37-29h.1m13-5h.1m15 6h.1'/%3E%3Cpath d='M130 151c10-9 24-9 34 0l-4 8h-27zm-5 12h45l-4 10h-37zm5 17h35m-28-29c4-5 8-7 12-8m3 8c5-5 9-6 13-6'/%3E%3Cpath d='M215 163c9-12 22-16 34-10 8 4 12 11 13 20-12 6-26 5-37-1-5-3-8-6-10-9zm6 12 30-10m-21 17 20-7'/%3E%3Cpath d='M36 224c5-8 12-12 20-12s15 4 20 12v8H36zm-4 0h48m-39 14h30m-20-33v-8m12 8 5-7'/%3E%3Cpath d='M119 220l9-13 9 13m-18 0h18m-14 4h10m-9 4h8m-7 4h6m-5 4h4'/%3E%3Cpath d='M194 222c7-8 16-8 23 0 7-8 16-8 23 0m-46 0c0 11 7 17 23 17s23-6 23-17m-38 4h.1m15 5h.1m15-5h.1'/%3E%3Cpath d='M99 95l4-7m-1 11 8 1m-47 20 3-5m1 9 6 1m154-31 4-6m1 10 7 1M105 189l3-5m1 9 7 1m133-79 4-5m1 9 7 1'/%3E%3Ccircle cx='91' cy='44' r='1.5'/%3E%3Ccircle cx='183' cy='113' r='1.5'/%3E%3Ccircle cx='105' cy='238' r='1.5'/%3E%3Ccircle cx='265' cy='128' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 280px 260px;
+}
 
 .admin-main {
     width: 100%;
