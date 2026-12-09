@@ -83,6 +83,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/pesanan', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::get('/pesanan/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');
     Route::patch('/pesanan/{order}/status', [Admin\OrderController::class, 'updateStatus'])->name('orders.status');
+    Route::delete('/pesanan/{order}', [Admin\OrderController::class, 'destroy'])->name('orders.destroy');
 });
 // === END JIRO ===
 

@@ -8,7 +8,10 @@
             <p class="admin-page-header__eyebrow">Kelola pesanan</p>
             <h1>Pesanan masuk</h1>
         </div>
-        <p class="muted admin-orders-count">{{ $orders->total() }} pesanan</p>
+        <div class="admin-page-header__actions">
+            <p class="muted admin-orders-count">{{ $orders->total() }} pesanan</p>
+            <a class="btn btn-outline" href="{{ route('admin.dashboard') }}">Kembali ke dashboard</a>
+        </div>
     </header>
 
     <section class="admin-panel admin-orders-panel" aria-label="Daftar pesanan">

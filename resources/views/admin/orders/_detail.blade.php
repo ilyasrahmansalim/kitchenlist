@@ -4,6 +4,11 @@
         'cod' => 'Bayar di tempat',
         default => ucfirst(str_replace('_', ' ', $order->payment_method)),
     };
+    $canDeleteOrder = in_array($order->status, [
+        \App\Models\Order::STATUS_PENDING,
+        \App\Models\Order::STATUS_PAID,
+        \App\Models\Order::STATUS_PROCESSING,
+    ], true);
 @endphp
 
 <div class="admin-order-detail">
@@ -73,20 +78,41 @@
         </section>
     </div>
 
-    <form class="admin-order-status-form" method="POST" action="{{ route('admin.orders.status', $order) }}">
-        @csrf
-        @method('PATCH')
-        <label class="label" for="order-status-{{ $order->id }}">Status pesanan</label>
-        <div class="admin-order-status-form__controls">
-            <select class="input" id="order-status-{{ $order->id }}" name="status" required>
-                @foreach($statuses as $status => $label)
-                    <option value="{{ $status }}" @selected(old('status', $order->status) === $status)>
-                        {{ $label }}
-                    </option>
-                @endforeach
-            </select>
-            <button class="btn btn-primary" type="submit">Perbarui status</button>
-        </div>
-        @error('status') <p class="field-error">{{ $message }}</p> @enderror
-    </form>
+    @if($order->status === \App\Models\Order::STATUS_CANCELLED)
+        <p class="alert alert-info admin-order-cancelled-note" role="status">Pesanan ini sudah dibatalkan.</p>
+    @else
+        <form class="admin-order-status-form" method="POST" action="{{ route('admin.orders.status', $order) }}">
+            @csrf
+            @method('PATCH')
+            <label class="label" for="order-status-{{ $order->id }}">Status pesanan</label>
+            <div class="admin-order-status-form__controls">
+                <select class="input" id="order-status-{{ $order->id }}" name="status" required>
+                    @foreach($statuses as $status => $label)
+                        <option
+                            value="{{ $status }}"
+                            @selected(old('status', $order->status) === $status)
+                            @disabled($status === \App\Models\Order::STATUS_CANCELLED && ! $canDeleteOrder)
+                        >
+                            {{ $label }}
+                        </option>
+                    @endforeach
+                </select>
+                <button class="btn btn-primary" type="submit">Perbarui status</button>
+            </div>
+            @error('status') <p class="field-error">{{ $message }}</p> @enderror
+        </form>
+
+        @if($canDeleteOrder)
+            <form
+                class="admin-order-delete-form"
+                method="POST"
+                action="{{ route('admin.orders.destroy', $order) }}"
+                onsubmit="return confirm('Hapus pesanan ini? Stok bahan akan dikembalikan. Pesanan yang dihapus tidak dapat dipulihkan.');"
+            >
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-outline admin-order-delete-form__button" type="submit">Hapus pesanan</button>
+            </form>
+        @endif
+    @endif
 </div>

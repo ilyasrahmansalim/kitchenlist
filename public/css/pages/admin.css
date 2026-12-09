@@ -609,6 +609,10 @@
 
 .admin-order-status-form__controls .input { flex: 1 1 220px; min-width: 0; }
 
+.admin-order-delete-form { margin-top: var(--space-sm); }
+.admin-order-delete-form__button { border-color: var(--color-danger); color: var(--color-danger); }
+.admin-order-delete-form__button:hover { background: var(--color-danger-tint); }
+
 .admin-order-page-detail { max-width: 920px; padding: var(--space-lg); }
 .admin-order-page-detail > .admin-order-dialog__header { padding: 0 var(--space-lg) var(--space-md); }
 
@@ -627,4 +631,5 @@
     .admin-order-dialog__content { padding: var(--space-md); }
     .admin-order-detail__grid { grid-template-columns: minmax(0, 1fr); }
     .admin-order-status-form__controls { flex-direction: column; }
+    .admin-order-delete-form__button { width: 100%; }
 }
