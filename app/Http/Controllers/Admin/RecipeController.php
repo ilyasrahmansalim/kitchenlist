@@ -8,7 +8,7 @@ use App\Models\Recipe;
 use Illuminate\Http\Request;
 
 /**
- * Milik Jiro. STUB: hapus `use Stubs;` dan isi method saat mengerjakan.
+ * Milik Zizah. STUB: hapus `use Stubs;` dan isi method saat mengerjakan.
  */
 class RecipeController extends Controller
 {
