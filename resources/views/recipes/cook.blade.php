@@ -189,7 +189,7 @@
                     const text = this.normalize(
                         this.steps
                             .slice(0, this.currentStep + 1)
-                            .map((step) => step.body || '')
+                            .map((step) => ((step.title || '') + ' ' + (step.body || '')))
                             .join(' ')
                     );
 
