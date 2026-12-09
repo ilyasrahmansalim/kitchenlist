@@ -69,13 +69,10 @@
                     </div>
                 </section>
 
-                @if ($order->status === \App\Models\Order::STATUS_SHIPPED)
-                    <form class="shop-order-detail__action" method="POST" action="{{ route('orders.complete', $order->order_code) }}">
-                        @csrf
-                        @method('PATCH')
-                        <button class="btn btn-primary btn-block" type="submit">Konfirmasi pesanan selesai</button>
-                    </form>
-                @elseif ($order->status === \App\Models\Order::STATUS_PENDING)
+                @if ($order->status === \App\Models\Order::STATUS_PENDING)
+                    <a class="btn btn-primary btn-block shop-order-detail__action" href="{{ route('checkout.payment', $order->order_code) }}">
+                        Lanjutkan pembayaran simulasi
+                    </a>
                     <form
                         class="shop-order-detail__action"
                         method="POST"
@@ -84,7 +81,13 @@
                     >
                         @csrf
                         @method('PATCH')
-                        <button class="btn btn-danger btn-block" type="submit">Batalkan pesanan</button>
+                        <button class="btn btn-outline btn-block" type="submit">Batalkan pesanan</button>
+                    </form>
+                @elseif ($order->status === \App\Models\Order::STATUS_SHIPPED)
+                    <form class="shop-order-detail__action" method="POST" action="{{ route('orders.complete', $order->order_code) }}">
+                        @csrf
+                        @method('PATCH')
+                        <button class="btn btn-primary btn-block" type="submit">Konfirmasi pesanan selesai</button>
                     </form>
                 @endif
             </div>

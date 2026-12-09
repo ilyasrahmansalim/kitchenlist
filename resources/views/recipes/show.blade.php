@@ -116,6 +116,36 @@
                 </div>
 
                 <p class="field-error" x-show="error" x-text="error" x-cloak role="alert"></p>
+
+                <div
+                    class="recipe-detail__purchase-modal"
+                    x-show="showPurchaseChoice"
+                    x-transition.opacity
+                    x-cloak
+                    @click.self="showPurchaseChoice = false"
+                    @keydown.escape.window="showPurchaseChoice = false"
+                >
+                    <section class="recipe-detail__purchase-dialog card" role="dialog" aria-modal="true" aria-labelledby="purchase-choice-title">
+                        <span class="home-section__kicker">Persiapan masak</span>
+                        <h2 id="purchase-choice-title">Mau belanja bahan sekarang?</h2>
+                        <p>
+                            Ada <strong x-text="missing.length"></strong> bahan yang belum kamu punya.
+                            Kamu bisa memasukkannya ke keranjang atau lanjut memasak dulu.
+                        </p>
+                        <p class="recipe-detail__purchase-dialog-total" x-show="hasPrices" x-cloak>
+                            Perkiraan belanja <strong x-text="rupiah(estimatedTotal)"></strong>
+                        </p>
+                        <div class="recipe-detail__purchase-dialog-actions">
+                            <button type="button" class="btn btn-primary" @click="buyNow()" :disabled="busy">
+                                <span x-text="busy ? 'Menyiapkan keranjang...' : 'Beli sekarang'"></span>
+                            </button>
+                            <button type="button" class="btn btn-outline" @click="continueWithoutBuying()" :disabled="busy">
+                                Nanti saja, mulai memasak
+                            </button>
+                        </div>
+                        <p class="field-error" x-show="error" x-text="error" x-cloak role="alert"></p>
+                    </section>
+                </div>
             </section>
 
             <aside class="recipe-detail__aside">
@@ -137,6 +167,7 @@
                 owned: [],
                 busy: false,
                 error: '',
+                showPurchaseChoice: false,
                 get missing() {
                     return this.recipe.ingredients.filter((ingredient) => !this.owned.includes(ingredient.id));
                 },
@@ -170,12 +201,22 @@
                         : [];
                 },
                 async continueCooking() {
-                    if (this.busy) return;
+                    if (this.busy || this.showPurchaseChoice) return;
 
                     if (this.missing.length === 0) {
                         window.location.href = this.recipe.cook_url;
                         return;
                     }
+
+                    this.error = '';
+                    this.showPurchaseChoice = true;
+                },
+                continueWithoutBuying() {
+                    this.showPurchaseChoice = false;
+                    window.location.href = this.recipe.cook_url;
+                },
+                async buyNow() {
+                    if (this.busy) return;
 
                     this.busy = true;
                     this.error = '';

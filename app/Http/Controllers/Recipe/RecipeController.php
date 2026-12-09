@@ -86,8 +86,18 @@ class RecipeController extends Controller
     {
         abort_unless($recipe->is_published, 404);
 
+        $recipe->load('ingredients');
         $steps = array_values($recipe->steps ?? []);
+        $ingredients = $recipe->ingredients
+            ->map(static fn ($ingredient): array => [
+                'name' => $ingredient->name,
+                'quantity' => $ingredient->pivot->quantity,
+                'unit' => $ingredient->pivot->unit,
+                'note' => $ingredient->pivot->note,
+            ])
+            ->values()
+            ->all();
 
-        return view('recipes.cook', compact('recipe', 'steps'));
+        return view('recipes.cook', compact('recipe', 'steps', 'ingredients'));
     }
 }

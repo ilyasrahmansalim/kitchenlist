@@ -90,7 +90,10 @@
                         <strong x-text="formatRupiah(total)"></strong>
                     </div>
                     <p class="muted shop-cart__summary-note">Ongkos kirim dihitung saat checkout.</p>
-                    <a class="btn btn-primary btn-block" href="{{ route('checkout.create') }}">Lanjut checkout</a>
+                    <a
+                        class="btn btn-primary btn-block"
+                        href="{{ route('checkout.create', $returnRecipeId ? ['return_recipe_id' => $returnRecipeId] : []) }}"
+                    >Lanjut checkout</a>
                 </aside>
             </div>
         @endif

@@ -14,14 +14,22 @@ class CartController extends Controller
 {
     public function index(Request $request)
     {
+        $filters = $request->validate([
+            'return_recipe_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('recipes', 'id')->where('is_published', true),
+            ],
+        ]);
         $carts = $request->user()->carts()->with('ingredient')->get();
+        $returnRecipeId = isset($filters['return_recipe_id']) ? (int) $filters['return_recipe_id'] : null;
         $cartItems = $carts->map(fn (Cart $cart) => [
             'id' => (int) $cart->getKey(),
             'price' => (int) $cart->ingredient->price,
             'quantity' => (int) $cart->quantity,
         ])->values();
 
-        return view('shop.cart', compact('carts', 'cartItems'));
+        return view('shop.cart', compact('carts', 'cartItems', 'returnRecipeId'));
     }
 
     /**
@@ -65,7 +73,7 @@ class CartController extends Controller
         return response()->json([
             'ok' => true,
             'cart_count' => Cart::where('user_id', $userId)->count(),
-            'next_url' => route('recipes.cook', $recipe),
+            'next_url' => route('cart.index', ['return_recipe_id' => $recipe->id]),
         ]);
     }
 

@@ -7,7 +7,7 @@
 @endpush
 
 @section('content')
-    <section class="recipe-tutorial" x-data='recipeTutorial(@json($steps))'>
+    <section class="recipe-tutorial" x-data='recipeTutorial(@json($steps), @json($ingredients))'>
         <a href="{{ route('recipes.show', $recipe) }}" class="recipe-tutorial__back">
             <span aria-hidden="true">‹</span> Kembali ke detail resep
         </a>
@@ -18,82 +18,107 @@
             <p>Ikuti langkahnya satu per satu. Masak dengan santai, ya.</p>
         </header>
 
-        @if (count($steps) > 0)
-            <div class="recipe-tutorial__card card" x-cloak>
-                <div class="recipe-tutorial__progress">
-                    <div class="recipe-tutorial__progress-label">
-                        <span>Langkah <strong x-text="currentStep + 1"></strong> dari {{ count($steps) }}</span>
-                        <span x-text="Math.round(progress) + '%'"></span>
+        <div class="recipe-tutorial__layout">
+            <div class="recipe-tutorial__main">
+                @if (count($steps) > 0)
+                    <div class="recipe-tutorial__card card" x-cloak>
+                        <div class="recipe-tutorial__progress">
+                            <div class="recipe-tutorial__progress-label">
+                                <span>Langkah <strong x-text="currentStep + 1"></strong> dari {{ count($steps) }}</span>
+                                <span x-text="Math.round(progress) + '%'"></span>
+                            </div>
+                            <div
+                                class="recipe-tutorial__progress-track"
+                                role="progressbar"
+                                aria-label="Progres tutorial memasak"
+                                aria-valuemin="1"
+                                aria-valuemax="{{ count($steps) }}"
+                                :aria-valuenow="currentStep + 1"
+                            >
+                                <span class="recipe-tutorial__progress-fill" :style="'width: ' + progress + '%'"></span>
+                            </div>
+                        </div>
+
+                        <article class="recipe-tutorial__step" aria-live="polite">
+                            <span class="recipe-tutorial__step-number" x-text="'LANGKAH ' + (currentStep + 1)"></span>
+                            <h2 x-text="current.title"></h2>
+                            <p class="recipe-tutorial__step-body" x-text="current.body"></p>
+                            <p class="recipe-tutorial__duration" x-show="current.duration_minutes" x-cloak>
+                                <span aria-hidden="true">◷</span>
+                                <span x-text="current.duration_minutes + ' menit'"></span>
+                            </p>
+                        </article>
+
+                        <div class="recipe-tutorial__navigation">
+                            <button
+                                type="button"
+                                class="btn btn-outline"
+                                @click="previous()"
+                                :disabled="isFirst"
+                                aria-label="Kembali ke langkah sebelumnya"
+                            >
+                                ‹ Sebelumnya
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                @click="next()"
+                                x-show="!isLast"
+                                x-cloak
+                            >
+                                Langkah berikutnya <span aria-hidden="true">›</span>
+                            </button>
+
+                            <a
+                                href="{{ route('recipes.show', $recipe) }}"
+                                class="btn btn-primary"
+                                x-show="isLast"
+                                x-cloak
+                            >
+                                Selesai memasak
+                            </a>
+                        </div>
                     </div>
-                    <div
-                        class="recipe-tutorial__progress-track"
-                        role="progressbar"
-                        aria-label="Progres tutorial memasak"
-                        aria-valuemin="1"
-                        aria-valuemax="{{ count($steps) }}"
-                        :aria-valuenow="currentStep + 1"
-                    >
-                        <span class="recipe-tutorial__progress-fill" :style="'width: ' + progress + '%'"></span>
+                @else
+                    <div class="recipe-tutorial__empty">
+                        <span aria-hidden="true">🍲</span>
+                        <h2>Langkah memasak sedang disiapkan</h2>
+                        <p>Untuk resep ini, tutorialnya belum tersedia. Kamu bisa kembali ke detail resep.</p>
+                        <a href="{{ route('recipes.show', $recipe) }}" class="btn btn-outline">Kembali ke detail resep</a>
                     </div>
-                </div>
-
-                <article class="recipe-tutorial__step" aria-live="polite">
-                    <span class="recipe-tutorial__step-number" x-text="'LANGKAH ' + (currentStep + 1)"></span>
-                    <h2 x-text="current.title"></h2>
-                    <p class="recipe-tutorial__step-body" x-text="current.body"></p>
-                    <p class="recipe-tutorial__duration" x-show="current.duration_minutes" x-cloak>
-                        <span aria-hidden="true">◷</span>
-                        <span x-text="current.duration_minutes + ' menit'"></span>
-                    </p>
-                </article>
-
-                <div class="recipe-tutorial__navigation">
-                    <button
-                        type="button"
-                        class="btn btn-outline"
-                        @click="previous()"
-                        :disabled="isFirst"
-                        aria-label="Kembali ke langkah sebelumnya"
-                    >
-                        ‹ Sebelumnya
-                    </button>
-
-                    <button
-                        type="button"
-                        class="btn btn-primary"
-                        @click="next()"
-                        x-show="!isLast"
-                        x-cloak
-                    >
-                        Langkah berikutnya <span aria-hidden="true">›</span>
-                    </button>
-
-                    <a
-                        href="{{ route('recipes.show', $recipe) }}"
-                        class="btn btn-primary"
-                        x-show="isLast"
-                        x-cloak
-                    >
-                        Selesai memasak
-                    </a>
-                </div>
+                @endif
             </div>
-        @else
-            <div class="recipe-tutorial__empty">
-                <span aria-hidden="true">🍲</span>
-                <h2>Langkah memasak sedang disiapkan</h2>
-                <p>Untuk resep ini, tutorialnya belum tersedia. Kamu bisa kembali ke detail resep.</p>
-                <a href="{{ route('recipes.show', $recipe) }}" class="btn btn-outline">Kembali ke detail resep</a>
-            </div>
-        @endif
+
+            <aside class="recipe-tutorial__ingredients card" aria-labelledby="tutorial-ingredients-title">
+                <h2 id="tutorial-ingredients-title">Bahan yang disiapkan</h2>
+                <p class="muted">Bahan akan tercoret saat sudah disebut dalam langkah yang kamu ikuti.</p>
+                @if (count($ingredients) > 0)
+                    <ul class="recipe-tutorial__ingredient-list">
+                        <template x-for="ingredient in ingredients" :key="ingredient.name">
+                            <li class="recipe-tutorial__ingredient" :class="{ 'is-used': isUsed(ingredient) }">
+                                <span class="recipe-tutorial__ingredient-check" aria-hidden="true" x-text="isUsed(ingredient) ? '✓' : ''"></span>
+                                <span class="recipe-tutorial__ingredient-copy">
+                                    <span x-text="formatIngredient(ingredient)"></span>
+                                    <small x-show="ingredient.note" x-text="ingredient.note" x-cloak></small>
+                                </span>
+                            </li>
+                        </template>
+                    </ul>
+                @else
+                    <p class="recipe-tutorial__ingredients-empty">Daftar bahan belum tersedia untuk resep ini.</p>
+                @endif
+            </aside>
+        </div>
     </section>
 @endsection
 
 @push('scripts')
     <script>
         document.addEventListener('alpine:init', () => {
-            Alpine.data('recipeTutorial', (steps) => ({
+            Alpine.data('recipeTutorial', (steps, ingredients) => ({
                 steps,
+                ingredients,
                 currentStep: 0,
                 get current() {
                     return this.steps[this.currentStep];
@@ -108,6 +133,76 @@
                     return this.steps.length === 0
                         ? 0
                         : ((this.currentStep + 1) / this.steps.length) * 100;
+                },
+                normalize(value) {
+                    return String(value)
+                        .normalize('NFD')
+                        .replace(/[\u0300-\u036f]/g, '')
+                        .toLocaleLowerCase('id-ID');
+                },
+                ingredientKeywords(ingredient) {
+                    const name = this.normalize(ingredient.name);
+                    const aliases = {
+                        'telur ayam': ['telur'],
+                        'dada ayam': ['ayam'],
+                        'ayam potong': ['ayam'],
+                        'fillet salmon': ['salmon'],
+                        'daging sapi cincang': ['daging cincang', 'daging'],
+                        'daging cincang matang': ['daging cincang', 'daging'],
+                        'minyak goreng': ['minyak'],
+                        'minyak zaitun': ['minyak zaitun', 'minyak'],
+                        'susu cair': ['susu'],
+                        'gula pasir': ['gula'],
+                        'tepung terigu': ['terigu', 'tepung'],
+                        'tepung maizena': ['maizena'],
+                        'tepung beras': ['tepung beras'],
+                        'tepung bumbu': ['tepung bumbu'],
+                        'bawang putih bubuk': ['bawang putih'],
+                        'merica bubuk': ['merica', 'lada'],
+                        'kecap manis': ['kecap'],
+                        'kecap asin': ['kecap'],
+                        'nasi putih': ['nasi'],
+                        'cokelat batang': ['cokelat'],
+                        'dark chocolate': ['cokelat'],
+                        'meses': ['cokelat'],
+                        'bumbu rendang halus': ['bumbu rendang', 'bumbu halus'],
+                        'keju parmesan': ['parmesan'],
+                        'keju parut': ['keju'],
+                        'cream cheese': ['cream cheese'],
+                        'yogurt plain': ['yogurt'],
+                        'rolled oats': ['oats'],
+                        'sawi hijau': ['sawi'],
+                        'tomat ceri': ['tomat'],
+                        'cabai merah': ['cabai'],
+                        'cabai rawit': ['cabai'],
+                        'daun bawang': ['daun bawang'],
+                        'sirup merah': ['sirup'],
+                        'bubuk matcha': ['matcha'],
+                        'teh celup': ['teh'],
+                        'edamame kupas': ['edamame'],
+                        'pisang raja': ['pisang'],
+                    };
+                    const keywords = [name, ...(aliases[name] || [])];
+                    return [...new Set(keywords)].filter((keyword) => keyword.length >= 3);
+                },
+                isUsed(ingredient) {
+                    const text = this.normalize(
+                        this.steps
+                            .slice(0, this.currentStep + 1)
+                            .map((step) => step.body || '')
+                            .join(' ')
+                    );
+
+                    return this.ingredientKeywords(ingredient).some((keyword) => {
+                        const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        return new RegExp('(^|[^a-z0-9])' + escaped + '([^a-z0-9]|$)').test(text);
+                    });
+                },
+                formatIngredient(ingredient) {
+                    const quantity = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 })
+                        .format(Number(ingredient.quantity));
+
+                    return quantity + ' ' + ingredient.unit + ' ' + ingredient.name;
                 },
                 previous() {
                     if (!this.isFirst) this.currentStep -= 1;

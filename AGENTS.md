@@ -106,13 +106,15 @@ Frontend (Farhan) mengirim bahan yang **tidak dicentang** (belum dimiliki):
 ```
 POST /keranjang/dari-resep        (nama route: cart.from-recipe, middleware: auth)
 Body JSON : { "recipe_id": 12, "missing_ingredient_ids": [3, 7, 9] }
-Respons   : { "ok": true, "cart_count": 5, "next_url": "/resep/soto-lamongan/masak" }
+Respons   : { "ok": true, "cart_count": 5, "next_url": "/keranjang?return_recipe_id=12" }
 ```
 
 - Backend (Ilyas) memvalidasi bahan benar-benar milik resep, memakai `recipe_ingredients.buy_quantity` sebagai `quantity`, dan menggabungkan ke baris cart yang sudah ada (increment).
 - Guest mendapat HTTP 401 → helper JS mengarahkan ke halaman login otomatis.
-- Setelah sukses, frontend membuka `next_url` (halaman tutorial).
-- Jika semua bahan dicentang (tidak ada yang kurang), frontend **langsung** membuka halaman tutorial tanpa memanggil endpoint.
+- Jika bahan belum lengkap, frontend menawarkan pilihan **Beli sekarang** atau **Nanti saja**.
+- **Beli sekarang** memanggil endpoint; setelah sukses frontend membuka `next_url` (keranjang). `return_recipe_id` menjaga tujuan tutorial bila pengguna menyelesaikan checkout simulasi.
+- **Nanti saja** langsung membuka halaman tutorial tanpa memanggil endpoint.
+- Jika semua bahan dicentang (tidak ada yang kurang), frontend langsung membuka halaman tutorial tanpa memanggil endpoint atau menampilkan pilihan belanja.
 
 ### 5.2 Helper global di `layouts/app.blade.php` (Nopal memelihara)
 

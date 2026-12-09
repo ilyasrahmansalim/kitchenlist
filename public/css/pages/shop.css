@@ -144,3 +144,396 @@
         grid-template-columns: minmax(0, 1fr) 300px;
     }
 }
+
+.shop-checkout,
+.shop-orders,
+.shop-order-detail,
+.shop-payment {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.shop-checkout__heading,
+.shop-orders__heading,
+.shop-order-detail__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.shop-order-detail__heading > div {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.shop-checkout__heading p {
+    margin: var(--space-xs) 0 0;
+}
+
+.shop-checkout__layout,
+.shop-order-detail__layout {
+    display: grid;
+    gap: var(--space-lg);
+    align-items: start;
+    min-width: 0;
+}
+
+.shop-checkout__main,
+.shop-checkout__panel,
+.shop-checkout__summary,
+.shop-order-detail__main,
+.shop-order-detail__panel,
+.shop-order-detail__shipping {
+    min-width: 0;
+}
+
+.shop-checkout__panel h2,
+.shop-checkout__summary h2,
+.shop-order-detail__shipping h2 {
+    margin-bottom: var(--space-md);
+    font-size: 18px;
+}
+
+.shop-checkout__location {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.shop-checkout__notes {
+    margin-bottom: 0;
+}
+
+.shop-checkout__items,
+.shop-order-detail__items {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.shop-checkout__item,
+.shop-order-detail__item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.shop-checkout__item > div,
+.shop-order-detail__item > div {
+    min-width: 0;
+}
+
+.shop-checkout__item p,
+.shop-order-detail__item p {
+    margin: var(--space-xs) 0 0;
+    font-size: 14px;
+}
+
+.shop-checkout__item > strong,
+.shop-order-detail__item > strong {
+    flex: none;
+    text-align: right;
+}
+
+.shop-checkout__totals,
+.shop-order-detail__totals {
+    display: grid;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+}
+
+.shop-checkout__total-line,
+.shop-order-detail__total-line {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.shop-checkout__grand-total,
+.shop-order-detail__grand-total {
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-warm-gray);
+    font-size: 18px;
+}
+
+.shop-checkout__payment {
+    margin: var(--space-md) 0;
+    font-size: 14px;
+}
+
+.shop-orders__heading p {
+    margin: var(--space-xs) 0 0;
+}
+
+.shop-orders__list {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.shop-orders__empty {
+    padding: var(--space-xxl) var(--space-lg);
+    text-align: center;
+}
+
+.shop-orders__empty p {
+    margin: var(--space-sm) 0 var(--space-lg);
+}
+
+.shop-orders__card {
+    min-width: 0;
+    padding: var(--space-md);
+}
+
+.shop-orders__card-heading,
+.shop-orders__card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.shop-orders__label,
+.shop-orders__date {
+    display: block;
+    font-size: 13px;
+}
+
+.shop-orders__code {
+    margin: var(--space-xs) 0;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.shop-orders__card-footer {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-warm-gray);
+}
+
+.shop-orders__total {
+    margin: 0;
+}
+
+.shop-order-status--pending {
+    background: var(--color-pale-yellow);
+    color: var(--color-fg);
+}
+
+.shop-order-status--paid,
+.shop-order-status--processing,
+.shop-order-status--shipped,
+.shop-order-status--completed {
+    background: var(--color-success);
+    color: var(--color-surface);
+}
+
+.shop-order-status--cancelled {
+    background: var(--color-danger);
+    color: var(--color-surface);
+}
+
+.shop-order-detail__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    margin-bottom: var(--space-sm);
+}
+
+.shop-order-detail__back .icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.shop-order-detail__order-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.shop-order-detail__order-heading h2 {
+    margin: var(--space-xs) 0;
+    overflow-wrap: anywhere;
+}
+
+.shop-order-detail__section-title {
+    margin: var(--space-lg) 0 var(--space-sm);
+    font-size: 16px;
+}
+
+.shop-order-detail__address {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+}
+
+.shop-order-detail__address div {
+    min-width: 0;
+}
+
+.shop-order-detail__address dt {
+    margin-bottom: var(--space-xs);
+    color: var(--color-body);
+    font-size: 13px;
+}
+
+.shop-order-detail__address dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.shop-order-detail__action {
+    display: block;
+    margin-top: var(--space-md);
+}
+
+.shop-order-detail__action .btn {
+    width: 100%;
+}
+
+.shop-payment__backdrop {
+    display: grid;
+    min-height: 60vh;
+    place-items: center;
+    padding: var(--space-md) 0;
+}
+
+.shop-payment__dialog {
+    width: min(100%, 520px);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: var(--space-lg);
+}
+
+.shop-payment__dialog h1 {
+    margin-bottom: var(--space-xs);
+    font-size: clamp(24px, 6vw, 32px);
+}
+
+.shop-payment__mock-qr {
+    display: grid;
+    place-content: center;
+    gap: var(--space-xs);
+    width: min(100%, 200px);
+    aspect-ratio: 1;
+    margin: var(--space-lg) auto;
+    border: 8px solid var(--color-surface);
+    outline: 1px solid var(--color-warm-gray);
+    background-color: var(--color-surface);
+    background-image: repeating-conic-gradient(var(--color-fg) 0% 25%, var(--color-surface) 0% 50%);
+    background-size: 24px 24px;
+    text-align: center;
+}
+
+.shop-payment__mock-qr span,
+.shop-payment__mock-qr strong {
+    padding: 2px var(--space-xs);
+    background: var(--color-surface);
+    color: var(--color-fg);
+}
+
+.shop-payment__amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-md) 0;
+    border-top: 1px solid var(--color-warm-gray);
+    border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.shop-payment__amount strong {
+    font-size: 22px;
+}
+
+.shop-payment__shipping {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-md) 0;
+    overflow-wrap: anywhere;
+}
+
+.shop-payment__shipping small {
+    margin-top: var(--space-xs);
+    color: var(--color-body);
+}
+
+.shop-payment__countdown {
+    margin: var(--space-md) 0;
+}
+
+.shop-payment__countdown-label {
+    min-height: 24px;
+    margin-bottom: var(--space-sm);
+    font-size: 14px;
+}
+
+.shop-payment__progress {
+    height: 10px;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: var(--color-warm-gray);
+}
+
+.shop-payment__progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    transition: width 50ms linear;
+}
+
+.shop-payment__dialog > .btn + .btn {
+    margin-top: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+    .shop-checkout__panel,
+    .shop-checkout__summary,
+    .shop-order-detail__panel,
+    .shop-order-detail__shipping,
+    .shop-payment__dialog {
+        padding: var(--space-lg);
+    }
+
+    .shop-checkout__location {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .shop-checkout__layout {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    }
+
+    .shop-checkout__summary {
+        position: sticky;
+        top: var(--space-md);
+    }
+
+    .shop-order-detail__layout {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    }
+
+    .shop-order-detail__shipping {
+        position: sticky;
+        top: var(--space-md);
+    }
+
+    .shop-payment__dialog {
+        padding: var(--space-xl);
+    }
+}

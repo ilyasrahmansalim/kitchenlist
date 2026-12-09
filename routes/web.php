@@ -40,9 +40,13 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/checkout', [Shop\CheckoutController::class, 'create'])->name('checkout.create');
     Route::post('/checkout', [Shop\CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout/{order:order_code}/pembayaran', [Shop\CheckoutController::class, 'payment'])->name('checkout.payment');
+    Route::post('/checkout/{order:order_code}/simulasi-pembayaran', [Shop\CheckoutController::class, 'simulatePayment'])->name('checkout.simulate-payment');
 
     Route::get('/pesanan', [Shop\OrderController::class, 'index'])->name('orders.index');
     Route::get('/pesanan/{order:order_code}', [Shop\OrderController::class, 'show'])->name('orders.show');
+    Route::patch('/pesanan/{order:order_code}/cancel', [Shop\OrderController::class, 'cancel'])->name('orders.cancel');
+    Route::patch('/pesanan/{order:order_code}/complete', [Shop\OrderController::class, 'complete'])->name('orders.complete');
 });
 
 // Route darurat bertoken (tanpa SSH). Token = MAINTENANCE_TOKEN di .env

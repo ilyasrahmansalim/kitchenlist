@@ -145,8 +145,8 @@
                     </div>
                 </div>
 
-                <p class="muted shop-checkout__payment">Pembayaran dilakukan saat pesanan diterima.</p>
-                <button class="btn btn-primary btn-block" type="submit">Buat pesanan</button>
+                <p class="muted shop-checkout__payment">Pembayaran ini simulasi. Tidak ada transaksi uang sungguhan.</p>
+                <button class="btn btn-primary btn-block" type="submit">Lanjut ke pembayaran simulasi</button>
             </aside>
         </form>
     </section>
