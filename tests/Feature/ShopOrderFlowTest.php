@@ -96,6 +96,21 @@ class ShopOrderFlowTest extends TestCase
         $this->get(route('orders.show', $otherOrder->order_code))->assertNotFound();
     }
 
+    public function test_admin_pages_use_the_shared_header_and_additional_admin_navigation(): void
+    {
+        $admin = $this->createUser();
+        $admin->role = User::ROLE_ADMIN;
+        $admin->save();
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSeeText('Kitchen List')
+            ->assertSeeText('Menu admin')
+            ->assertSee('admin-mobile-nav', false)
+            ->assertSee(route('admin.ingredients.index'), false);
+    }
+
     private function createOrder(User $user): Order
     {
         return Order::create([

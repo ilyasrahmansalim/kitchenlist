@@ -1,7 +1,7 @@
 /* ==========================================================================
    Kitchen List - style.css (CSS murni, tanpa Node.js/Vite)
-   Palet hangat Nusantara: perkamen krem, terakota rempah, hijau sage/pandan,
-   dan kuning kunyit. Semua pasangan teks/latar memenuhi kontras WCAG AA.
+   Latar putih dengan aksen terakota, hijau sage/pandan, dan kuning kunyit.
+   Semua pasangan teks/latar memenuhi kontras WCAG AA.
    ========================================================================== */
 
 :root {
@@ -11,10 +11,10 @@
     --color-primary-soft: #C65831;           /* Aksen terakota cerah untuk batas/ikon */
     --color-primary-text: #9E3E1C;           /* Teks tautan terakota di atas krem/putih (6.54:1) */
 
-    --color-canvas: #FAF4EA;                 /* Latar perkamen hangat */
-    --color-surface: #FFFDF9;                /* Permukaan kartu kertas hangat */
-    --color-cream-tint: #F6E9D5;             /* Tint perkamen lembut / sorotan */
-    --color-warm-gray: #E6DAC5;              /* Pemisah & batas pasir hangat */
+    --color-canvas: #FFFFFF;                 /* Latar utama website */
+    --color-surface: #FFFFFF;                /* Kartu, form, dan navbar */
+    --color-cream-tint: #F7F7F5;             /* Sorotan netral yang lembut */
+    --color-warm-gray: #E6E6E3;              /* Pemisah dan batas */
 
     --color-sage: #B2BE99;                   /* Hijau sage/pandan kartu sorotan */
     --color-sage-light: #C6D0B1;             /* Gelombang lembut di dalam kartu sage */
@@ -156,7 +156,7 @@ select:disabled,
 
 .muted { color: var(--color-body); }
 
-/* ---------- Ornamen latar perkamen (halus, non-interaktif) ---------- */
+/* ---------- Ornamen latar (halus, non-interaktif) ---------- */
 .page-decor {
     position: fixed;
     inset: 0;
@@ -534,7 +534,7 @@ textarea.input { min-height: 96px; resize: vertical; }
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(250, 244, 234, 0.96);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--color-warm-gray);
 }
@@ -561,14 +561,9 @@ textarea.input { min-height: 96px; resize: vertical; }
 .navbar__brand:hover { text-decoration: none; }
 
 .navbar__brand-mark {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: var(--radius-sm);
-    background: var(--color-cream-tint);
-    border: 1px solid var(--color-warm-gray);
-    color: var(--color-primary);
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
 }
 
 .navbar__nav {
@@ -800,7 +795,7 @@ textarea.input { min-height: 96px; resize: vertical; }
     z-index: 1;
     margin-top: var(--space-xl);
     padding: var(--space-xl) 0 var(--space-lg);
-    background: var(--color-cream-tint);
+    background: var(--color-surface);
     border-top: 1px solid var(--color-warm-gray);
     color: var(--color-body);
 }

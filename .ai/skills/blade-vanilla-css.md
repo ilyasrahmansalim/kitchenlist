@@ -18,10 +18,10 @@ Dipakai untuk semua pekerjaan tampilan. Sumber desain: `DESIGN.md` (Cookpad), di
 | `--color-primary` | `#FF9933` | Tombol utama, merek, fokus ring. **Aksen, bukan pewarna seluruh halaman** |
 | `--color-primary-hover` | `#F08A24` | Hover tombol utama (turunan, tidak ada di DESIGN.md) |
 | `--color-primary-text` | `#B45309` | Teks/ikon oranye di atas putih (lolos kontras) |
-| `--color-canvas` | `#F8F6F2` | Latar halaman (krem hangat, **jangan putih murni**) |
+| `--color-canvas` | `#FFFFFF` | Latar utama website |
 | `--color-surface` | `#FFFFFF` | Kartu resep, form, navbar |
-| `--color-cream-tint` | `#FEF9EE` | Area sorotan / promosi |
-| `--color-warm-gray` | `#ECEBE9` | Pemisah, skeleton, tombol nonaktif |
+| `--color-cream-tint` | `#F7F7F5` | Area sorotan netral |
+| `--color-warm-gray` | `#E6E6E3` | Pemisah, skeleton, tombol nonaktif |
 | `--color-fg` | `#0F0F0F` | Teks utama |
 | `--color-body` | `#4A4A4A` | Teks sekunder, ikon |
 | `--color-accent-yellow` / `--color-pale-yellow` | `#E9B83F` / `#FAF5D7` | Badge, rating, sorotan |
@@ -39,6 +39,7 @@ Gerak: `150ms` (hover), `250ms` (kartu/gambar), `300ms` (modal); easing `cubic-b
 2. **Bahasa.** Contoh suara di DESIGN.md berbahasa Jepang; Kitchen List memakai Bahasa Indonesia (lihat bagian 5).
 3. **Kategori & ikon.** Kategori memakai emoji sebagai ikon ubin agar tidak butuh file gambar.
 4. **Elemen khas Kitchen List** (tidak ada di Cookpad): checklist bahan, bilah ringkasan keranjang, tabel pesanan. Gayanya memakai token yang sama.
+5. **Latar produk.** Gunakan kanvas putih dan permukaan sorotan netral; hero beranda boleh memakai bidang terakota dengan teks terang yang tetap memenuhi kontras, sambil mempertahankan ornamen visual lembut.
 
 ## 3. Komponen yang sudah tersedia (class di `style.css`)
 
@@ -46,7 +47,7 @@ Gerak: `150ms` (hover), `250ms` (kartu/gambar), `300ms` (modal); easing `cubic-b
 
 Prinsip:
 
-- Kartu resep = foto besar di atas, judul (16/600) + meta di bawah, putih di atas latar krem. **Jangan menjejalkan elemen** ke kartu; foto adalah pahlawan.
+- Kartu resep = foto besar di atas, judul (16/600) + meta di bawah, dengan batas halus di atas kanvas putih. **Jangan menjejalkan elemen** ke kartu; foto adalah pahlawan.
 - Ubin kategori ±64px, padding 16px, area sentuh besar.
 - Satu tombol `.btn-primary` per area; sisanya `.btn-outline`/`.btn-text`.
 - Responsif mobile-first. Breakpoint: `640px`, `1024px`. Pengguna utama memasak sambil memegang ponsel.
@@ -122,7 +123,7 @@ Kosong (hasil pencarian, keranjang, pesanan), memuat (skeleton `.skeleton` beruk
 
 - [ ] Tidak ada `@vite`/Tailwind/npm.
 - [ ] Warna hanya dari token CSS (tidak ada hex baru di Blade).
-- [ ] Latar halaman krem, oranye hanya sebagai aksen.
+- [ ] Latar halaman putih; hero beranda boleh memakai terakota dengan teks kontras; pertahankan ornamen halus.
 - [ ] Teks utama `#0F0F0F`, tidak abu-abu pucat.
 - [ ] Bisa dipakai di 375px; area sentuh ≥ 44px.
 - [ ] Form punya `@csrf`, label terhubung ke input, pesan error tampil.
